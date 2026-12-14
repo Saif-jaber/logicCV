@@ -113,23 +113,23 @@ function AdminSidebarContent({
     <div className="flex h-full flex-col">
       <div
         className={cn(
-          "flex items-center justify-between rounded-lg bg-primary/5 py-2",
-          collapsed ? "px-2" : "px-2.5"
+          "flex items-center rounded-lg bg-primary/5 py-2",
+          collapsed ? "justify-center px-1" : "justify-between px-2.5"
         )}
       >
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <ShieldCheck className="size-4" />
-          </span>
-          {!collapsed && (
+        {!collapsed && (
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <ShieldCheck className="size-4" />
+            </span>
             <span className="truncate text-sm font-bold tracking-tight text-foreground">
               logicCV
               <span className="ml-1.5 rounded-sm bg-primary/10 px-1 py-0.5 align-middle text-[10px] font-semibold tracking-wide text-primary uppercase">
                 Admin
               </span>
             </span>
-          )}
-        </div>
+          </div>
+        )}
         {topRight ?? (
           <button
             type="button"

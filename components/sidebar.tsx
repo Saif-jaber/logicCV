@@ -203,7 +203,7 @@ function SidebarContent({
           </Link>
         )}
         {topRight ??
-          (collapsed ? null : (
+          (!collapsed && (
             <button
               type="button"
               aria-label="Collapse sidebar"
@@ -214,6 +214,16 @@ function SidebarContent({
             </button>
           ))}
       </div>
+      {collapsed && !topRight && (
+        <button
+          type="button"
+          aria-label="Expand sidebar"
+          onClick={toggleCollapsed}
+          className="mx-auto mt-3 rounded-md p-1 text-sidebar-foreground/50 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        >
+          <ChevronsRight className="size-4" />
+        </button>
+      )}
 
       <div className="flex flex-col">
         {navSections.map((section) => (
@@ -233,16 +243,6 @@ function SidebarContent({
       </div>
 
       <div className="mt-auto flex flex-col pt-6">
-        {collapsed && (
-          <button
-            type="button"
-            aria-label="Expand sidebar"
-            onClick={toggleCollapsed}
-            className="mx-auto mb-4 rounded-md p-1 text-sidebar-foreground/50 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-          >
-            <ChevronsRight className="size-4" />
-          </button>
-        )}
         <Separator className="bg-sidebar-border" />
         <nav className="mt-4 flex flex-col gap-1" aria-label="Account">
           <Link
